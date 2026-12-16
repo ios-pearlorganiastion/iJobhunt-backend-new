@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    ports: ["5000:5000"]
+    env_file: .env
+    environment: { MONGO_URI: "mongodb://mongo:27017/jobportal" }
+    depends_on: [mongo]
+  mongo:
+    image: mongo:7
+    volumes: ["db:/data/db"]
+volumes: { db: {} }
