@@ -1,13 +1,13 @@
 const router = require('express').Router();
 const c = require('../controllers/job.controller');
-const { seeker, employer, admin } = require('../middlewares/auth');
+const { seeker, optionalSeeker, employer, admin } = require('../middlewares/auth');
 const up = require('../middlewares/upload');
 
 router.get('/jobs', c.searchPublic);
 router.get('/jobs/:id', c.getPublic);
-router.get('/seeker/jobs', ...seeker, c.searchForSeeker);
+router.get('/seeker/jobs', optionalSeeker, c.searchForSeeker);
 router.get('/seeker/jobs/recommended', ...seeker, c.recommended);
-router.get('/seeker/jobs/:id', ...seeker, c.viewJob);
+router.get('/seeker/jobs/:id', optionalSeeker, c.viewJob);
 router.get('/employer/jobs', ...employer, c.listJobs);
 router.post('/employer/jobs', ...employer, c.createJob);
 router.put('/employer/jobs/:id', ...employer, c.updateJob);

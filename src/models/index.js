@@ -2,6 +2,7 @@ exports.User = require('./user.model');
 exports.Profile = require('./profile.model');
 exports.Company = require('./company.model');
 exports.Job = require('./job.model');
+exports.FavouriteJob = require('./favouriteJob.model');
 exports.Application = require('./application.model');
 exports.SavedFilter = require('./savedFilter.model');
 exports.Taxonomy = require('./taxonomy.model');

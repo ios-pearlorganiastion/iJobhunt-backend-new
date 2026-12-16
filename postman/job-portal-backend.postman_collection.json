@@ -1,0 +1,1283 @@
+{
+  "info": {
+    "_postman_id": "a7f2b4c0-9d3e-4f18-8c2a-1e6b5d9a4c10",
+    "name": "Job Portal Backend (Complete)",
+    "description": "Complete Postman v2.1.0 collection for all Job Portal Backend APIs (Public/Guest, Favourite Jobs, Auth & Email OTP, Seeker, Employer, Notifications/Reports/Webhook, and Admin).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "accessToken", "value": "" },
+    { "key": "guestId", "value": "" },
+    { "key": "jobId", "value": "660000000000000000000010" },
+    { "key": "companyId", "value": "660000000000000000000003" },
+    { "key": "profileId", "value": "660000000000000000000004" },
+    { "key": "applicationId", "value": "660000000000000000000020" },
+    { "key": "planId", "value": "660000000000000000000060" },
+    { "key": "orderId", "value": "660000000000000000000070" },
+    { "key": "savedFilterId", "value": "660000000000000000000030" },
+    { "key": "notificationId", "value": "660000000000000000000090" },
+    { "key": "reportId", "value": "660000000000000000000100" },
+    { "key": "userId", "value": "660000000000000000000001" },
+    { "key": "resumeId", "value": "" },
+    { "key": "taxonomyId", "value": "660000000000000000000040" },
+    { "key": "filterId", "value": "660000000000000000000050" },
+    { "key": "settingId", "value": "660000000000000000000130" }
+  ],
+  "item": [
+    {
+      "name": "1. Public & Guest",
+      "item": [
+        {
+          "name": "Guest Onboarding Features",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/onboarding/guest"
+          }
+        },
+        {
+          "name": "Public Search Jobs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/jobs?limit=20&sort=newest",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "jobs"],
+              "query": [
+                { "key": "limit", "value": "20" },
+                { "key": "sort", "value": "newest" },
+                { "key": "q", "value": "node", "disabled": true },
+                { "key": "city", "value": "bengaluru", "disabled": true },
+                { "key": "workMode", "value": "hybrid", "disabled": true },
+                { "key": "skills", "value": "node.js", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Public Get Job Details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/jobs/{{jobId}}"
+          }
+        },
+        {
+          "name": "Guest / Seeker Search Jobs (Optional Token)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/seeker/jobs?limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "seeker", "jobs"],
+              "query": [
+                { "key": "limit", "value": "20" },
+                { "key": "hideApplied", "value": "true", "disabled": true },
+                { "key": "hideViewed", "value": "true", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Guest / Seeker Get Job Details (Optional Token)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seeker/jobs/{{jobId}}"
+          }
+        },
+        {
+          "name": "Get Resource Filters (jobs | candidates)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/filters/jobs"
+          }
+        },
+        {
+          "name": "Search Taxonomy (skill | city | industry | designation)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/taxonomy/skill?q=node",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "taxonomy", "skill"],
+              "query": [{ "key": "q", "value": "node" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Favourite Jobs (Guest & Auth)",
+      "item": [
+        {
+          "name": "List Favourite Jobs (Guest or Auth)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-guest-id", "value": "{{guestId}}" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}", "disabled": true }
+            ],
+            "url": "{{baseUrl}}/api/v1/jobs/favourites"
+          }
+        },
+        {
+          "name": "Add Favourite Job (Body jobId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b && b.guestId) pm.collectionVariables.set('guestId', b.guestId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-guest-id", "value": "{{guestId}}" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}", "disabled": true }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jobId\": \"{{jobId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/jobs/favourites"
+          }
+        },
+        {
+          "name": "Add Favourite Job (URL :id)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b && b.guestId) pm.collectionVariables.set('guestId', b.guestId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-guest-id", "value": "{{guestId}}" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}", "disabled": true }
+            ],
+            "url": "{{baseUrl}}/api/v1/jobs/{{jobId}}/favourite"
+          }
+        },
+        {
+          "name": "Toggle Favourite Job",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b && b.guestId) pm.collectionVariables.set('guestId', b.guestId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-guest-id", "value": "{{guestId}}" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}", "disabled": true }
+            ],
+            "url": "{{baseUrl}}/api/v1/jobs/{{jobId}}/favourite/toggle"
+          }
+        },
+        {
+          "name": "Remove Favourite Job (/jobs/:id/favourite)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "x-guest-id", "value": "{{guestId}}" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}", "disabled": true }
+            ],
+            "url": "{{baseUrl}}/api/v1/jobs/{{jobId}}/favourite"
+          }
+        },
+        {
+          "name": "Remove Favourite Job (/jobs/favourites/:id)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "x-guest-id", "value": "{{guestId}}" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}", "disabled": true }
+            ],
+            "url": "{{baseUrl}}/api/v1/jobs/favourites/{{jobId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Auth & Email OTP",
+      "item": [
+        {
+          "name": "Register (Seeker or Employer - Sends OTP)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"mobile\": \"9876543210\",\n  \"password\": \"StrongPass@123\",\n  \"role\": \"seeker\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/register"
+          }
+        },
+        {
+          "name": "Send / Resend Email OTP",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav.sharma@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/otp/send"
+          }
+        },
+        {
+          "name": "Verify Email OTP (Returns accessToken & user)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b && b.accessToken) pm.collectionVariables.set('accessToken', b.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav.sharma@example.com\",\n  \"otp\": \"123456\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/otp/verify"
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b && b.accessToken) pm.collectionVariables.set('accessToken', b.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"seed.seeker@example.test\",\n  \"password\": \"your-private-password\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Refresh Access Token (Uses refresh cookie)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b && b.accessToken) pm.collectionVariables.set('accessToken', b.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/refresh"
+          }
+        },
+        {
+          "name": "Forgot Password (Sends Reset OTP)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav.sharma@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/forgot-password"
+          }
+        },
+        {
+          "name": "Reset Password (With OTP)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav.sharma@example.com\",\n  \"otp\": \"123456\",\n  \"newPassword\": \"NewStrongPass@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/reset-password"
+          }
+        },
+        {
+          "name": "Change Password (Authenticated)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b = pm.response.json();",
+                  "if (b && b.accessToken) pm.collectionVariables.set('accessToken', b.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oldPassword\": \"StrongPass@123\",\n  \"newPassword\": \"UpdatedPass@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/change-password"
+          }
+        },
+        {
+          "name": "Setup 2FA (TOTP)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/auth/2fa/setup"
+          }
+        },
+        {
+          "name": "Enable 2FA (TOTP)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"totp\": \"123456\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/2fa/enable"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Seeker",
+      "item": [
+        {
+          "name": "Get Seeker Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/seeker/profile"
+          }
+        },
+        {
+          "name": "Update Seeker Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"headline\": \"Senior Node.js Backend Engineer\",\n  \"totalExp\": 4,\n  \"currentCtc\": 1000000,\n  \"expectedCtc\": 1500000,\n  \"noticePeriod\": 30,\n  \"location\": { \"city\": \"bengaluru\", \"state\": \"Karnataka\" },\n  \"preferredCities\": [\"bengaluru\", \"pune\"],\n  \"relocate\": true,\n  \"skills\": [\"node.js\", \"mongodb\", \"typescript\"],\n  \"workModes\": [\"hybrid\", \"remote\"],\n  \"visibility\": \"public\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/seeker/profile"
+          }
+        },
+        {
+          "name": "Upload Profile Photo (Multipart field: file)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": "" }]
+            },
+            "url": "{{baseUrl}}/api/v1/seeker/profile/photo"
+          }
+        },
+        {
+          "name": "Upload Profile Video (Multipart field: file)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": "" }]
+            },
+            "url": "{{baseUrl}}/api/v1/seeker/profile/video"
+          }
+        },
+        {
+          "name": "Profile Views Insights",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/seeker/insights/profile-views"
+          }
+        },
+        {
+          "name": "Upload Resume (PDF/DOCX, field: file)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": "" }]
+            },
+            "url": "{{baseUrl}}/api/v1/seeker/resumes"
+          }
+        },
+        {
+          "name": "Get Resume Signed URL",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/seeker/resumes/{{resumeId}}/url"
+          }
+        },
+        {
+          "name": "Delete Resume",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/seeker/resumes/{{resumeId}}"
+          }
+        },
+        {
+          "name": "Recommended Jobs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/seeker/jobs/recommended"
+          }
+        },
+        {
+          "name": "Apply to Job",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\"30 days notice period\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/seeker/jobs/{{jobId}}/apply"
+          }
+        },
+        {
+          "name": "My Applications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/seeker/applications"
+          }
+        },
+        {
+          "name": "List Saved Job Filters",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/seeker/saved-filters"
+          }
+        },
+        {
+          "name": "Create Saved Job Filter",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Remote Node.js Jobs\",\n  \"filters\": { \"workMode\": [\"remote\"], \"skills\": [\"node.js\"] },\n  \"alert\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/seeker/saved-filters"
+          }
+        },
+        {
+          "name": "Delete Saved Job Filter",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/seeker/saved-filters/{{savedFilterId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Employer",
+      "item": [
+        {
+          "name": "Get Company Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/employer/company"
+          }
+        },
+        {
+          "name": "Update Company Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tata Consultancy Services\",\n  \"website\": \"https://www.tcs.com\",\n  \"about\": \"Global IT services and consulting.\",\n  \"industry\": \"IT Services & Consulting\",\n  \"size\": \"1000+\",\n  \"companyType\": \"corporate\",\n  \"city\": \"Mumbai\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/employer/company"
+          }
+        },
+        {
+          "name": "Upload Company Logo (field: file)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": "" }]
+            },
+            "url": "{{baseUrl}}/api/v1/employer/company/logo"
+          }
+        },
+        {
+          "name": "Upload Company Video (field: file)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": "" }]
+            },
+            "url": "{{baseUrl}}/api/v1/employer/company/video"
+          }
+        },
+        {
+          "name": "Upload Verification Document (field: file)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": "" }]
+            },
+            "url": "{{baseUrl}}/api/v1/employer/company/verify"
+          }
+        },
+        {
+          "name": "Company Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/employer/analytics"
+          }
+        },
+        {
+          "name": "List Employer Jobs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/employer/jobs"
+          }
+        },
+        {
+          "name": "Create Job",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Senior Node.js Engineer\",\n  \"description\": \"Build scalable backend APIs in Node.js and MongoDB.\",\n  \"skills\": [\"node.js\", \"mongodb\"],\n  \"expMin\": 3,\n  \"expMax\": 6,\n  \"salaryMin\": 1200000,\n  \"salaryMax\": 2000000,\n  \"location\": { \"city\": \"bengaluru\", \"state\": \"Karnataka\" },\n  \"workMode\": \"hybrid\",\n  \"jobType\": \"fulltime\",\n  \"shift\": \"day\",\n  \"industry\": \"technology\",\n  \"department\": \"engineering\",\n  \"designation\": \"senior backend engineer\",\n  \"education\": [\"B.Tech\"],\n  \"easyApply\": true,\n  \"tags\": [\"node.js\", \"backend\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/employer/jobs"
+          }
+        },
+        {
+          "name": "Update Job",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"paused\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/employer/jobs/{{jobId}}"
+          }
+        },
+        {
+          "name": "Delete Job (Soft Delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/employer/jobs/{{jobId}}"
+          }
+        },
+        {
+          "name": "Upload Job Media (field: file)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [{ "key": "file", "type": "file", "src": "" }]
+            },
+            "url": "{{baseUrl}}/api/v1/employer/jobs/{{jobId}}/media"
+          }
+        },
+        {
+          "name": "List Job Applicants",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/employer/jobs/{{jobId}}/applicants"
+          }
+        },
+        {
+          "name": "Update Application Status / Notes",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"interview\",\n  \"tags\": [\"strong-backend\"],\n  \"notes\": \"Schedule technical round 1.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/employer/applications/{{applicationId}}"
+          }
+        },
+        {
+          "name": "Get Applicant Resume Signed URL",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/employer/applications/{{applicationId}}/resume"
+          }
+        },
+        {
+          "name": "Search Candidates",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"skills\": [\"node.js\"],\n  \"city\": \"bengaluru\",\n  \"limit\": 20\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/employer/candidates/search"
+          }
+        },
+        {
+          "name": "Unlock Candidate Profile (Uses 1 Credit)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/employer/candidates/{{profileId}}/unlock"
+          }
+        },
+        {
+          "name": "Send Candidate Outreach Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"profileIds\": [\"{{profileId}}\"],\n  \"subject\": \"Backend Engineer Opportunity\",\n  \"message\": \"Hi, we would love to discuss a backend role with you.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/employer/outreach"
+          }
+        },
+        {
+          "name": "List Employer Saved Searches",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/employer/saved-searches"
+          }
+        },
+        {
+          "name": "Create Employer Saved Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bengaluru Node.js Devs\",\n  \"filters\": { \"city\": [\"bengaluru\"], \"skills\": [\"node.js\"] },\n  \"alert\": false\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/employer/saved-searches"
+          }
+        },
+        {
+          "name": "Delete Employer Saved Search",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/employer/saved-searches/{{savedFilterId}}"
+          }
+        },
+        {
+          "name": "List Active Credit Plans",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/employer/plans"
+          }
+        },
+        {
+          "name": "List Employer Orders",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/employer/orders"
+          }
+        },
+        {
+          "name": "Create Razorpay Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planId\": \"{{planId}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/employer/orders"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Notifications, Reports & Webhook",
+      "item": [
+        {
+          "name": "List My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/notifications"
+          }
+        },
+        {
+          "name": "Mark Notification Read",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/notifications/{{notificationId}}/read"
+          }
+        },
+        {
+          "name": "Submit Abuse Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"job\",\n  \"entityId\": \"{{jobId}}\",\n  \"reason\": \"Incorrect salary range.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/reports"
+          }
+        },
+        {
+          "name": "Razorpay Payment Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-razorpay-signature", "value": "<hmac_sha256_hex>" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"order.paid\",\n  \"payload\": {\n    \"order\": { \"entity\": { \"id\": \"order_xyz\" } },\n    \"payment\": { \"entity\": { \"id\": \"pay_xyz\" } }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/payments/webhook"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Admin",
+      "item": [
+        {
+          "name": "Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/stats"
+          }
+        },
+        {
+          "name": "Search Analytics Report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/reports/search"
+          }
+        },
+        {
+          "name": "Export CSV (users | companies | jobs)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/exports/jobs"
+          }
+        },
+        {
+          "name": "Bulk Action (approveJobs | rejectJobs | suspendUsers)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"approveJobs\",\n  \"ids\": [\"{{jobId}}\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/bulk"
+          }
+        },
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/users"
+          }
+        },
+        {
+          "name": "Create Admin User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ops Admin\",\n  \"email\": \"ops.admin@example.com\",\n  \"password\": \"SuperAdminPass@123\",\n  \"role\": \"admin\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/users"
+          }
+        },
+        {
+          "name": "Update User / Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"active\",\n  \"reason\": \"Verified account\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Soft Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/users/{{userId}}"
+          }
+        },
+        {
+          "name": "Force Logout User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/users/{{userId}}/force-logout"
+          }
+        },
+        {
+          "name": "List Companies",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/companies"
+          }
+        },
+        {
+          "name": "View Company Verification Docs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/companies/{{companyId}}/docs"
+          }
+        },
+        {
+          "name": "Verify / Reject Company",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/companies/{{companyId}}/verify"
+          }
+        },
+        {
+          "name": "Grant Credits to Company",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"credits\": 50\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/companies/{{companyId}}/credits"
+          }
+        },
+        {
+          "name": "List All Jobs (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/jobs"
+          }
+        },
+        {
+          "name": "Moderate Job",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"live\",\n  \"moderationNote\": \"Approved after review\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/jobs/{{jobId}}"
+          }
+        },
+        {
+          "name": "List Applications (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/applications"
+          }
+        },
+        {
+          "name": "List Orders (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/orders"
+          }
+        },
+        {
+          "name": "Refund Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/orders/{{orderId}}/refund"
+          }
+        },
+        {
+          "name": "List Plans",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/plans"
+          }
+        },
+        {
+          "name": "Create Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Enterprise\",\n  \"price\": 9999,\n  \"credits\": 500,\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/plans"
+          }
+        },
+        {
+          "name": "Update Plan",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 8999,\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/plans/{{planId}}"
+          }
+        },
+        {
+          "name": "Delete Plan",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/plans/{{planId}}"
+          }
+        },
+        {
+          "name": "List Taxonomy",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/taxonomy"
+          }
+        },
+        {
+          "name": "Create Taxonomy",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"skill\",\n  \"name\": \"typescript\",\n  \"aliases\": [\"ts\"],\n  \"active\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/taxonomy"
+          }
+        },
+        {
+          "name": "Update Taxonomy",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"aliases\": [\"ts\", \"type script\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/taxonomy/{{taxonomyId}}"
+          }
+        },
+        {
+          "name": "Delete Taxonomy",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/taxonomy/{{taxonomyId}}"
+          }
+        },
+        {
+          "name": "Get Resource Filter Settings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/filters/jobs"
+          }
+        },
+        {
+          "name": "Upsert Resource Filter Setting",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"workMode\",\n  \"enabled\": true,\n  \"order\": 1,\n  \"label\": \"Work Mode\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/filters/jobs"
+          }
+        },
+        {
+          "name": "List All Filter Settings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/filters"
+          }
+        },
+        {
+          "name": "Create Filter Setting",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resource\": \"jobs\",\n  \"key\": \"easyApply\",\n  \"enabled\": true,\n  \"order\": 4,\n  \"label\": \"Easy Apply\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/filters"
+          }
+        },
+        {
+          "name": "Update Filter Setting",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"enabled\": true,\n  \"order\": 2\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/filters/{{filterId}}"
+          }
+        },
+        {
+          "name": "Delete Filter Setting",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/filters/{{filterId}}"
+          }
+        },
+        {
+          "name": "List Reports",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/reports"
+          }
+        },
+        {
+          "name": "Resolve Report",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/reports/{{reportId}}"
+          }
+        },
+        {
+          "name": "List Settings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/settings"
+          }
+        },
+        {
+          "name": "Create Setting",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"site.name\",\n  \"value\": \"ijobhunt\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/settings"
+          }
+        },
+        {
+          "name": "Update Setting",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"value\": \"ijobhunt Portal\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/admin/settings/{{settingId}}"
+          }
+        },
+        {
+          "name": "Delete Setting",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/settings/{{settingId}}"
+          }
+        },
+        {
+          "name": "List Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/audit-logs"
+          }
+        }
+      ]
+    }
+  ]
+}

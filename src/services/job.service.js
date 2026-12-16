@@ -24,8 +24,10 @@ exports.getPublic = async req => reply(found(await Job.findOne({ _id: req.params
 
 exports.searchForSeeker = async req => {
   const base = { status: 'live' };
-  if (req.query.hideApplied === 'true') base._id = { $nin: await Application.find({ profileId: (await me(req))._id }).distinct('jobId') };
-  if (req.query.hideViewed === 'true') base._id = { $nin: [...(base._id?.$nin || []), ...(await me(req)).viewedJobs] };
+  if (req.user) {
+    if (req.query.hideApplied === 'true') base._id = { $nin: await Application.find({ profileId: (await me(req))._id }).distinct('jobId') };
+    if (req.query.hideViewed === 'true') base._id = { $nin: [...(base._id?.$nin || []), ...(await me(req)).viewedJobs] };
+  }
   await logSearch('jobs', req);
   return { list: await engine.search(Job, 'jobs', req.query, { base, select: '-description -moderationNote' }) };
 };
@@ -38,7 +40,7 @@ exports.recommended = async req => {
 
 exports.viewJob = async req => {
   const job = found(await Job.findOne({ _id: req.params.id, status: 'live' }).select('-moderationNote'), 'Job');
-  await Profile.updateOne({ userId: req.user._id }, { $addToSet: { viewedJobs: job._id } });
+  if (req.user) await Profile.updateOne({ userId: req.user._id }, { $addToSet: { viewedJobs: job._id } });
   return reply(job);
 };
 

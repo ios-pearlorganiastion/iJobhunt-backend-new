@@ -6,6 +6,7 @@ router.use(require('./auditLog.routes'));
 router.use(require('./auth.routes'));
 router.use(require('./candidate.routes'));
 router.use(require('./company.routes'));
+router.use(require('./favouriteJob.routes'));
 router.use(require('./filter.routes'));
 router.use(require('./job.routes'));
 router.use(require('./notification.routes'));

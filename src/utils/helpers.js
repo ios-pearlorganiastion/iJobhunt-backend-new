@@ -1,4 +1,4 @@
-class ApiError extends Error { constructor(status, message) { super(message); this.status = status; } }
+class ApiError extends Error { constructor(status, message, extra) { super(message); this.status = status; this.extra = extra; } }
 const toArray = v => [v].flat().filter(x => ['string','number','boolean'].includes(typeof x) && x !== '').map(String).slice(0, 30);
 const pick = (obj = {}, keys) => Object.fromEntries(keys.filter(k => obj[k] !== undefined).map(k => [k, obj[k]]));
 const escapeRegex = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

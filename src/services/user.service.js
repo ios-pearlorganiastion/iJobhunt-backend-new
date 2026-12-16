@@ -34,6 +34,6 @@ exports.forceLogout = async req => {
 exports.createUser = async req => {
   const { name, email, password, role } = req.body;
   if (role !== 'admin' || !email || String(password || '').length < 12) throw new ApiError(400, 'role admin, email and 12+ character password required');
-  const u = await M.User.create({ name, email, role, passwordHash: await require('bcryptjs').hash(String(password), 12) });
+  const u = await M.User.create({ name, email, role, verified: true, isEmailVerified: true, passwordHash: await require('bcryptjs').hash(String(password), 12) });
   await audit(req, 'admin.create', u._id); return reply({ id: u._id }, {}, 201);
 };

@@ -1,7 +1,5 @@
 require('dotenv').config();
-const dns = require("node:dns");
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
-for (const k of ['MONGO_URI','JWT_SECRET','JWT_REFRESH_SECRET']) if (!process.env[k]) throw new Error(`Missing env ${k}`);
+for (const k of ['MONGO_URI', 'JWT_SECRET', 'JWT_REFRESH_SECRET']) if (!process.env[k]) throw new Error(`Missing env ${k}`);
 const app = require('./src/app');
 const { runAlerts } = require('./src/services/alert.service');
 const connectDB = require('./src/config/database');
